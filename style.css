@@ -1,0 +1,526 @@
+/* =============================================
+   BASE & RESET
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --border: #1c1c1c;
+  --border-hover: #2e2e2e;
+  --text: #ffffff;
+  --text-muted: #555555;
+  --text-dim: #333333;
+  --accent: #39FF14;
+  --accent-dim: rgba(57, 255, 20, 0.12);
+  --accent-glow: rgba(57, 255, 20, 0.25);
+  --radius: 2px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition: 150ms ease;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+
+/* =============================================
+   APP LAYOUT
+   ============================================= */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel--calendar {
+  width: 54%;
+  min-width: 360px;
+  padding: 48px 52px 32px;
+  border-right: 1px solid var(--border);
+}
+
+.panel--todos {
+  flex: 1;
+  padding: 48px 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.divider {
+  width: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* =============================================
+   CALENDAR HEADER
+   ============================================= */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.month-title {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition), color var(--transition);
+  flex-shrink: 0;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =============================================
+   CALENDAR GRID
+   ============================================= */
+.cal-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.cal-weekdays span {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  padding: 6px 0;
+  text-transform: uppercase;
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.cal-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background var(--transition);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  user-select: none;
+}
+
+.cal-day:hover {
+  border-color: var(--border-hover);
+  background: rgba(255,255,255,0.03);
+}
+
+.cal-day.other-month {
+  color: var(--text-dim);
+}
+
+.cal-day.other-month:hover {
+  border-color: transparent;
+  background: none;
+}
+
+.cal-day.today .day-num {
+  background: var(--accent);
+  color: #000;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.cal-day.selected {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.cal-day.selected.today .day-num {
+  box-shadow: 0 0 0 2px #000, 0 0 0 3px var(--accent);
+}
+
+/* Todo dot indicator */
+.cal-day .dot-row {
+  position: absolute;
+  bottom: 5px;
+  display: flex;
+  gap: 2px;
+}
+
+.cal-day .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.cal-day .dot.done {
+  background: var(--text-dim);
+  opacity: 1;
+}
+
+/* =============================================
+   TODO PANEL HEADER
+   ============================================= */
+.todo-header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-date-label {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.todo-stats {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* =============================================
+   TODO LIST
+   ============================================= */
+.todo-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  margin-bottom: 24px;
+  padding-right: 4px;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 4px;
+}
+.todo-list::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 2px;
+}
+
+.todo-empty {
+  padding: 40px 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  transition: opacity var(--transition);
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item.done {
+  opacity: 0.35;
+}
+
+/* Custom checkbox */
+.todo-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--text-dim);
+  border-radius: var(--radius);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.todo-check:hover {
+  border-color: var(--accent);
+}
+
+.todo-check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.todo-check:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #000;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.todo-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.todo-item.done .todo-title {
+  text-decoration: line-through;
+}
+
+.priority-badge {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.priority-badge.high {
+  border-color: rgba(57, 255, 20, 0.4);
+  color: var(--accent);
+}
+
+.priority-badge.mid {
+  border-color: var(--border-hover);
+  color: var(--text-muted);
+}
+
+.priority-badge.low {
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+.todo-delete {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition), color var(--transition);
+  margin-top: 1px;
+}
+
+.todo-item:hover .todo-delete {
+  opacity: 1;
+}
+
+.todo-delete:hover {
+  color: #ff4545;
+}
+
+/* =============================================
+   ADD FORM
+   ============================================= */
+.add-form {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-input {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.add-input::placeholder {
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+.add-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.add-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.priority-group {
+  display: flex;
+  gap: 6px;
+}
+
+.priority-btn {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+}
+
+.priority-btn input[type="radio"] {
+  display: none;
+}
+
+.priority-btn span,
+.priority-btn {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  user-select: none;
+}
+
+.priority-btn:has(input:checked) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.priority-btn:hover:not(:has(input:checked)) {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.add-btn {
+  background: var(--accent);
+  border: none;
+  color: #000;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--transition), box-shadow var(--transition);
+  flex-shrink: 0;
+}
+
+.add-btn:hover {
+  opacity: 0.88;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.add-btn:active {
+  opacity: 0.75;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 720px) {
+  .app {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .panel--calendar {
+    width: 100%;
+    min-width: unset;
+    padding: 32px 20px 24px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel--todos {
+    padding: 28px 20px 32px;
+    min-height: 60vh;
+  }
+
+  .divider {
+    display: none;
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Left Panel: Calendar -->
+    <div class="panel panel--calendar">
+      <header class="cal-header">
+        <button class="nav-btn" id="prevMonth" aria-label="이전 달">&#8592;</button>
+        <h1 class="month-title" id="monthTitle"></h1>
+        <button class="nav-btn" id="nextMonth" aria-label="다음 달">&#8594;</button>
+      </header>
+
+      <div class="cal-grid">
+        <div class="cal-weekdays">
+          <span>SUN</span>
+          <span>MON</span>
+          <span>TUE</span>
+          <span>WED</span>
+          <span>THU</span>
+          <span>FRI</span>
+          <span>SAT</span>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Right Panel: Todos -->
+    <div class="panel panel--todos">
+      <div class="todo-header">
+        <div class="todo-date-label" id="selectedDateLabel">날짜를 선택하세요</div>
+        <div class="todo-stats" id="todoStats"></div>
+      </div>
+
+      <ul class="todo-list" id="todoList">
+        <li class="todo-empty" id="emptyState">
+          <span>날짜를 클릭해 할일을 확인하세요</span>
+        </li>
+      </ul>
+
+      <form class="add-form" id="addForm">
+        <input
+          class="add-input"
+          id="addInput"
+          type="text"
+          placeholder="할일을 입력하세요"
+          autocomplete="off"
+          maxlength="80"
+        />
+        <div class="add-controls">
+          <div class="priority-group" id="priorityGroup">
+            <label class="priority-btn" data-priority="높음">
+              <input type="radio" name="priority" value="높음" />
+              높음
+            </label>
+            <label class="priority-btn" data-priority="보통">
+              <input type="radio" name="priority" value="보통" checked />
+              보통
+            </label>
+            <label class="priority-btn" data-priority="낮음">
+              <input type="radio" name="priority" value="낮음" />
+              낮음
+            </label>
+          </div>
+          <button class="add-btn" type="submit" id="addBtn">+ 추가</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
