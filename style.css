@@ -35,11 +35,40 @@ html, body {
 }
 
 /* =============================================
+   TOPBAR CLOCK
+   ============================================= */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.topbar-clock {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.topbar-clock .clock-time {
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin-left: 10px;
+}
+
+/* =============================================
    APP LAYOUT
    ============================================= */
 .app {
   display: flex;
-  height: 100vh;
+  height: calc(100vh - 41px);
   overflow: hidden;
 }
 

@@ -281,6 +281,30 @@ nextMonthBtn.addEventListener('click', () => {
 });
 
 /* =============================================
+   TOPBAR CLOCK
+   ============================================= */
+const topbarClock = document.getElementById('topbarClock');
+
+const WEEKDAY_KO = ['일','월','화','수','목','금','토'];
+
+function updateClock() {
+  const now = new Date();
+  const yy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const dow = WEEKDAY_KO[now.getDay()];
+  const hh = String(now.getHours()).padStart(2, '0');
+  const min = String(now.getMinutes()).padStart(2, '0');
+  const ss = String(now.getSeconds()).padStart(2, '0');
+
+  topbarClock.innerHTML =
+    `${yy}.${mm}.${dd} (${dow})<span class="clock-time">${hh}:${min}:${ss}</span>`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* =============================================
    INIT
    ============================================= */
 selectedDate = new Date(today);
